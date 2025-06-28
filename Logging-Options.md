@@ -1,4 +1,4 @@
-In Playwright for Java, logging is crucial for debugging and tracking test execution, especially in complex method chains (ex. `page.locator("div").filter(...).nth(3)`). You can log console output, network activity, or custom test details, and Playwright offers multiple ways to do so. This guide covers how to log messages, where to direct them, and how logging integrates with Playwright Java—tailored for use with the Extension Pack for Java in Visual Studio Code (VS Code) and Java code formatting.
+Logging is crucial for debugging and tracking test execution, especially in complex method chains (ex. `page.locator("div").filter(...).nth(3)`). You can log console output, network activity, or custom test details. This guide covers how to log messages, where to direct them, and how logging integrates with Playwright Java—tailored for use with the Extension Pack for Java in Visual Studio Code (VS Code) and Java code formatting.
 
 ### 1. **Log Messages in Playwright Java**
 
@@ -69,34 +69,10 @@ System.out.println("Assertion passed for registration message");
 - **What it does**: Logs custom messages to the console or a file, depending on your setup.
 - **Details**: Combine with test steps or assertions to track execution flow.
 
-#### D. **Using Playwright’s Logger Interface (Deprecated)**
-Playwright Java provides a `Logger` interface for internal API logging, but it’s **deprecated** in favor of tracing (see below). If needed, you can still use it:
-
-```java
-import com.microsoft.playwright.Browser;
-import com.microsoft.playwright.Playwright;
-
-Playwright playwright = Playwright.create();
-Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions().setLogger(new Logger() {
-    @Override
-    public boolean isEnabled(String name, Logger.Severity severity) {
-        return name.equals("api");
-    }
-    @Override
-    public void log(String name, Logger.Severity severity, String message, List<Object> args, Logger.LogHints hints) {
-        System.out.println(name + " [" + severity + "]: " + message);
-    }
-}));
-```
-
-- **What it does**: Captures Playwright’s internal API logs (e.g., actions like clicking or navigating).
-- **Details**: Deprecated since logs are incomplete; use tracing instead for detailed insights.[](https://playwright.dev/docs/api/class-logger)[](https://www.javadoc.io/static/com.microsoft.playwright/playwright/0.162.1/com/microsoft/playwright/Logger.html)
-
-#### E. **Using Playwright Trace Viewer for Logging**
+#### D. **Using Playwright Trace Viewer for Logging**
 The **Trace Viewer** is the recommended way to log and debug Playwright tests, as it captures detailed execution logs, including actions, console messages, network requests, and screenshots.
 
 - **Enable Tracing**:
-  In your `playwright.config.js` (if using a JavaScript config) or programmatically in Java:
   ```java
   import com.microsoft.playwright.BrowserContext;
   
