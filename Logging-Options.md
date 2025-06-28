@@ -1,6 +1,6 @@
 In Playwright for Java, logging messages is essential for debugging and understanding test execution, especially for complex scenarios like those involving long method chains (e.g., `page.locator("div").filter(...).nth(3)`). You can log messages to capture console output, network requests, or custom test information, and Playwright provides several ways to do this. Below, I’ll explain **how to log messages**, **where logs can be directed**, and **how logging works** in the context of Playwright Java, tailored to your use of the **Extension Pack for Java** in Visual Studio Code (VS Code) and your focus on Java code formatting.
 
-### 1. **How to Log Messages in Playwright Java**
+### 1. **Log Messages in Playwright Java**
 
 Playwright Java offers multiple methods to log messages, including capturing browser console logs, network logs, custom test logs, and Playwright’s internal API logs. Here are the primary approaches:
 
